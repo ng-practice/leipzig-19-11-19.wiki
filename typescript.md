@@ -122,7 +122,7 @@ enum TaskPriority {
 }
 ```
 
-## 9. Task | Introduce Interface
+## 8. Task | Introduce Interface
 
 - Add an interface `Task`
 - Add all known properties to it
@@ -130,7 +130,7 @@ enum TaskPriority {
   _ `addTaskToList`
   _ `getSortedDescByPriority`
 
-## 10. Class
+## 9. Class
 
 - Create the file `task-list.ts` inside `task-board/models` and add a class called `TaskList`.
 - Add the method `addTaskToList` to that class.
@@ -138,7 +138,7 @@ enum TaskPriority {
 - Make tasks a member of `TaskList`.
 - Now `task-board/index.ts` should just use the API of `TaskList` and may do some `console.log`s.
 
-## 12. tsconfig | outDir
+## 10. tsconfig | outDir
 
 - Specify the `outDir` parameter in your `tsconfig.json`
 - Compile the task-board source
