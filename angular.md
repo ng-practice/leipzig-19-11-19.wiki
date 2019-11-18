@@ -289,10 +289,10 @@ ngOnInit(): void {
 return this.http.post<Todo>('http://localhost:3000/todos', newTodo);
 ```
 
-### Bonus
+## Update & Delete Todos
 
-- When a todo is checked it should immediately persisted (using Put-Request)
-- When a todo is deleted it should immediately removed (using DELETE-Request)
+- When a todo is checked, it should immediately persisted (using Put-Request)
+- When a todo is deleted, it should immediately removed (using DELETE-Request)
   - If you want to add a delete button to `<todo-checker>` you can use the following template
     ```html
     <div class="todo">
