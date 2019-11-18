@@ -13,7 +13,7 @@
 - Find the `span` element having the content _Welcome_
 - Change the content from _Welcome_ to whatever you like (e.g. Hello ng-de 2019! 😉)
 
-> 🕵️‍♂️ Plesae note that the application automatically recompiles and refreshes automatically.
+> 🕵️‍♂️ Please note that the application automatically recompiles and refreshes automatically.
 
 ## Enhance AppComponent
 
