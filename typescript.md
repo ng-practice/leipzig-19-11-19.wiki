@@ -1,5 +1,3 @@
-# TypeScript In Depth
-
 ## 1. Preparation | Warm up
 
 - Create a directory somwhere on your system.
