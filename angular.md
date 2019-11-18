@@ -181,13 +181,13 @@ checkOrUncheckTodo(todoForUpdate) {
 
 - Generate a new `TodosModule`
 - Generate a `TodosComponent` that is the root component of Todos feature
-- move all existing components used by the todos feature into the newly created `/todos` folder
-- move component declarations of those components from `AppModule` into `TodosModule`
-- move todo markup from `app.component.html` into `todos.component.html`
-- move todos array and methods from `app.component.ts` into `todos.component.ts`
-- export `TodosComponent` from `TodosModule`
-- import `TodosModule` in `AppModule`
-- use the new `TodosComponent` in `app.component.html`
+- Move all existing components used by the todos feature into the newly created `/todos` folder
+- Move component declarations of those components from `AppModule` into `TodosModule`
+- Move todo markup from `app.component.html` into `todos.component.html`
+- Move todos array and methods from `app.component.ts` into `todos.component.ts`
+- Export `TodosComponent` from `TodosModule`
+- Import `TodosModule` in `AppModule`
+- Use the new `TodosComponent` in `app.component.html`
 
 ### Hints
 
@@ -249,11 +249,19 @@ export class TodosModule {}
 
 ## Load todos from API
 
+- Download your Demo-API from GitHub
+  ```bash
+  // in another directory than your Angular project
+  git clone https://github.com/ng-practice/todos-api.git
+  cd todos-api/
+  npm install
+  ```
 - Open a 2nd terminal
-- Switch to the directory `server` und run `npm start`
+- Switch to the directory where todos-api lives
+- Run `npm start`
 - Open `todos.service.ts`
 - Implement the method `query` that loads all todos from the API (_URL: http://localhost:3000/todos_)
-- Bind the loaded todos via subscribe
+- Bind the loaded todos via _subscribe_
 - Checkout http://localhost:4200 if the todos from the API are displayed
 
 ## Hints
