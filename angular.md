@@ -45,6 +45,25 @@
   ```
 - Finally, have a look at your browser. Your component should be displayed.
 
+### Bonus
+
+The template you have applied has several css classes.
+Currently the are not implemented.
+Let's bring some color into our App. 🎨
+
+- Download the theme from [here](https://drive.google.com/file/d/1kGc2ftQLVc1bXoxYah6GcLJVRXhVc2iR/view?usp=sharing)
+- Unzip `todos_theme_scss.zip`
+- Create a directory `scss/` in your Angular projects `src/` folder
+- Move the theme files to `scss/`
+- Reference the theme in the existing `styles.scss` file
+
+  ```scss
+  // /src/styles.scss
+  @import './scss/theme.scss';
+  ```
+
+- Check if the appearance of your app has changed.
+
 ## Simple bindings
 
 - Open `todo-checker.component.ts`
