@@ -48,7 +48,7 @@
 ### Bonus
 
 The template you have applied has several css classes.
-Currently the are not implemented.
+Currently, they are not implemented.
 Let's bring some color into our App. 🎨
 
 - Download the theme from [here](https://drive.google.com/file/d/1kGc2ftQLVc1bXoxYah6GcLJVRXhVc2iR/view?usp=sharing)
