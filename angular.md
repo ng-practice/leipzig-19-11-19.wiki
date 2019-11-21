@@ -130,7 +130,7 @@ this.toggle.emit(/* ... */);
 ```html
 <ws-todo-checker
   [todo]="todo"
-  (toggle)="checkOrUncheckTodo"
+  (toggle)="checkOrUncheckTodo()"
   *ngFor="let todo of todos"
 ><ws-todo-checker>
 ```
