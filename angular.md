@@ -152,7 +152,7 @@ checkOrUncheckTodo(todoForUpdate) {
 
 - Generate an interface executing `ng generate interface `models/todo` (It creates a directory model and places a file named `todo.ts` in it)
   - define 2 properties: `text: string; isDone: boolean;`
-- Look up every place you are using `todo` (you can use the project wide search hitting <kbd>CTRL | CMD</kbd>+<kbd>SHIFT</kbd>+<kbd>F</kbd>)
+- Look up every place you are using `todo` (e.g. `app.component.ts` & `todo-checker.component.ts`)
 - Annotate each `todo`-property with your created type `Todo`
 
 ### Hints
