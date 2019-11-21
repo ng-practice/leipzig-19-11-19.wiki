@@ -103,10 +103,10 @@ Let's bring some color into our App. 🎨
 import { Input, Output } from '@angular/core';
  
 // Input-Binding
-@Input todo;
+@Input() todo;
 
 // Output-Binding
-@Output toggle = new EventEmitter();
+@Output() toggle = new EventEmitter();
 this.toggle.emit(/* ... */);
 ```
 
