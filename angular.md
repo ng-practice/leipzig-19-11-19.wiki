@@ -401,7 +401,7 @@ const routes: Routes = [
 * Configure route `{ path: 'todos/:query', component: TodosComponent }` in `TodosRoutingModule` 
 * Change AppRoutingModule routes to `[{ path: '', pathMatch: 'full', redirectTo: 'todos/all' }]`
 * Create a todos navigation component called `todos-link-navigation` as part of `TodosModule` (see hints for html content): `ng generate component todos/todos-link-navigation`
-* Add the `<todos-link-navigation></todos-link-navigation>` to `todos.component.html`
+* Add the `<ws-todos-link-navigation></ws-todos-link-navigation>` to `todos.component.html`
 * Extend the `query()` method of `todos.service.ts` to accept an optional string parameter for filtering the results:
 ```ts
 query(param?: string): Observable<Todo[]> {
