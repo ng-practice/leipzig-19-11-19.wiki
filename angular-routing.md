@@ -1,3 +1,52 @@
 ## Lazy Loading
 
+- Generate a new Module called about
+
+  ```
+  ng g m about
+  ```
+
+- Generate a component for `AboutModule`
+
+  ```
+  ng g c about/about --flat
+  ```
+
+- Create a route configuration for `AboutModule`
+
+  ```ts
+  // about/about-routing.module.ts
+  import { NgModule } from '@angular/core';
+  import { RouterModule, Routes } from '@angular/router';
+  import { TodosComponent } from './todos.component';
+
+  const routes: Routes = [{ path: '', component: AboutComponent }];
+
+  @NgModule({
+    imports: [RouterModule.forChild(routes)],
+    exports: [RouterModule]
+  })
+  export class AboutRoutingModule {}
+  ```
+
+- Configure the about page to be loaded when the respective link is activated
+
+  ```diff
+  // app-routing.module.ts
+
+  const routes: Routes = [
+    { path: '', pathMatch: 'full', redirectTo: 'todos/all' },
+  + { path: 'about', loadChildren: import('./about/about.module').then(m => m.AboutModule) }
+  ];
+  ```
+
+- Place a link in `app.component.html` navigating to the About-page
+
+  ```html
+  // app.component.html
+  <a routerLink="about">About</a>
+  ```
+
+- Use the Network-Tab of ChromeDevtools to see that `about.module` is only loaded when the link is clicked or the `about`-route is requested directly.
+
 ## Guards
