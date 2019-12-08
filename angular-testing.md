@@ -27,5 +27,17 @@
 
 | Test Cases |
 |-|
-| When no text is given, the "Add"-button is disabled. |
-| When a text is given, the "Add"-button is enabled. |
+| When the API provides todos, it renders the given amount of todos.  |
+| When the API raises an error, it displays an error message. |
+
+## HTTP
+
+- Write a test for `todos.component`
+
+## Navigation
+
+- Write a test for `todos.component`
+
+| Test Cases |
+|-|
+| When the pencil-icon is clicked, it navigates to the edit-page. |
