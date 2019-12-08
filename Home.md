@@ -1,4 +1,4 @@
 ## Tasks
 
 - [TypeScript](./typescript)
-- [Angular](./angular)
+- [Angular | Introduction](./angular)
