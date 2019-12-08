@@ -1,4 +1,4 @@
-# 1. Introduce NgRx
+1. Introduce NgRx
 
 You should have an understanding of Redux now.
 It is time to plug it into our Angular application.
@@ -58,7 +58,7 @@ It is cool to have an own suffix for the concrete state of todos 😉.
 ```ts
 /* todos.reducer.ts */
 export interface TodosSlice {
-  entities: { [guid: string]: Task };
+  entities: { [guid: string]: Todo };
 }
 
 const initialValue: TodosSlice = {
@@ -66,10 +66,10 @@ const initialValue: TodosSlice = {
 };
 ```
 
-You can introduce the following type for a _Task_.
+You can introduce the following type for a _Todo_.
 
 ```ts
-export interface Task {
+export interface Todo {
   guid: string;
   title: string;
   text: string;
@@ -79,9 +79,9 @@ export interface Task {
 }
 ```
 
-> **Think!** Why did we introduce a dictionary for todos by specifying `[guid: string]: Task`?
+> **Think!** Why did we introduce a dictionary for todos by specifying `[guid: string]: Todo`?
 
-# 4. Create a Task
+# 4. Create a Todo
 
 The good news is that the hardest part is done!
 Yes, I mean it.
@@ -94,11 +94,11 @@ If you practice NgRx you will get quicker and quicker.
 
 ## Dispatch the Action
 
-To store a task inside the store we need to dispatch an action transporting the needed information and the semantics that we wish to create a new task.
+To store a todo inside the store we need to dispatch an action transporting the needed information and the semantics that we wish to create a new todo.
 
-- Create a Dumb Component (e.g. `todos/quick-add`)that provides a new Task instance.
+- Create a Dumb Component (e.g. `todos/quick-add`)that provides a new Todo instance.
   - `ng g c todos/quick-add --spec false`
-- Let a Smart Component consume that task and dispatch an action having the type `[Todos] Create new Task`
+- Let a Smart Component consume that todo and dispatch an action having the type `[Todos] Create new Todo`
 
 ![Smart & Dumb Component Relation](./assets/smart-dumb-component-relation.png)
 
@@ -106,14 +106,14 @@ To store a task inside the store we need to dispatch an action transporting the 
 /* Inside Smart Component */
 constructor(private _store: Store<State>) {}
 
-addTask(Task) {
+addTodo(Todo) {
   this._store.dispatch(/* { type, payload } */)
 }
 ```
 
 ### Hint
 
-The package [ts-guid](https://www.npmjs.com/package/ts-guid) helps you to generate a guid to make your task unique.
+The package [ts-guid](https://www.npmjs.com/package/ts-guid) helps you to generate a guid to make your todo unique.
 
 ```ts
 import { newGuid } from 'ts-guid';
@@ -136,28 +136,28 @@ We can do a little bit better at this point.
 Dispatching an action inline is not reusable.
 That's why we introduce an _Action Creator_.
 
-- Add the Action CreateTask having a type and a payload of type _Task_.
+- Add the Action CreateTodo having a type and a payload of type _Todo_.
 
 ```ts
 /* todos.actions.ts */
 export enum TodosActionTypes {
-  Create = '[Todos] Create new Task'
+  Create = '[Todos] Create new Todo'
 }
 
-export class CreateTask {
+export class CreateTodo {
   readonly type = TodosActions.Create;
 
-  constructor(public payload: Task) {}
+  constructor(public payload: Todo) {}
 }
 
-export type TaskboardActions = LoadTaskboards | CreateTask;
+export type TodoboardActions = LoadTodoboards | CreateTodo;
 ```
 
 ## Handle Action
 
 There is one final step to make a real change to your state.
 
-- Implement the reducer function and add the dispatched task to the state.
+- Implement the reducer function and add the dispatched todo to the state.
 
 ```ts
 /* todos.reducer.ts */
@@ -194,16 +194,16 @@ import * as fromRoot from '../../../reducers';
 import * as fromTodos from './todos.reducer';
 
 /* You will consolidate all future state slices in this interface */
-export interface TaskboardState {
+export interface TodoboardState {
   todos: fromTodos.Slice;
 }
 
 /* This interface is needed since "todos" is the name of the feature we have generated before */
 export interface State extends fromRoot.State {
-  todos: TaskboardState;
+  todos: TodoboardState;
 }
 
-export const reducers: ActionReducerMap<TaskboardState> = {
+export const reducers: ActionReducerMap<TodoboardState> = {
   todos: fromTodos.reducer
 };
 ```
@@ -218,20 +218,20 @@ Please find the current structure of your store in the image below.
 
 ```ts
 // todos/todos.module.ts
-import * as fromTaskboard from './reducers';
+import * as fromTodoboard from './reducers';
 /* ... */
 
 @NgModule({
   imports: [
-    StoreModule.forFeature('todos', fromTaskboard.reducers)
+    StoreModule.forFeature('todos', fromTodoboard.reducers)
     /* ... */
   ]
   /* ... */
 })
-export class TaskboardModule {}
+export class TodoboardModule {}
 ```
 
-> If you think _"Wow that was a tough task to do. 🤷‍"_ you are totally right.
+> If you think _"Wow that was a tough todo to do. 🤷‍"_ you are totally right.
 > At the beginning it is hard but we get type safety in return minimizing runtime errors.
 > An this is what makes our customers happy. 👍
 
@@ -241,7 +241,7 @@ Sick of starring at the Redux Developer Tools?
 Than let's bind our entities to the view!
 
 - Use the `Store` to select all created todos.
-- Generate a Component representing a single task.
+- Generate a Component representing a single todo.
 
 ```ts
 import { Store, select } from '@ngrx/store';
@@ -263,18 +263,18 @@ Time to take a deep breath and to relax while writing a test. 🏝
 
 describe(`${TodosActionTypes.Create}`, () => {
   describe(`When the action is raised`, () => {
-    it('should a new task to the state', () => {});
+    it('should a new todo to the state', () => {});
   });
 
   describe('When no guid is passed', () => {
-    it('should add no task', => {});
+    it('should add no todo', => {});
   });
 });
 ```
 
-# 🌟 Allow Task to be in progress or to be done
+# 🌟 Allow Todo to be in progress or to be done
 
-# 7. Save Task in Database
+# 7. Save Todo in Database
 
 It is time to connect our App with the Backend.
 Therefore we introduce _Effects_ handling asynchronous operations.
@@ -282,7 +282,7 @@ Therefore we introduce _Effects_ handling asynchronous operations.
 ![Redux Effect Flow](./assets/redux-effect-flow.png)
 
 - Generate a service that executes a POST-Request
-- Add a new Effect creating a Task
+- Add a new Effect creating a Todo
 - Add _EffectsModule_ to your Module
 - Reference the the Effect-Class using `EffectsModule.foreFeature()`
 
@@ -308,19 +308,19 @@ Therefore we introduce _Effects_ handling asynchronous operations.
 
   /* ... */
 
-  create(task: Task): Observable<Task> {
+  create(todo: Todo): Observable<Todo> {
     return this._http.post('http://localhost:3000/todos')
   }
   ```
 
-- The Action `[Todos] Create new Task` is now handled by the _Effect_
-- You may want to rename this Action to _[Todos/**API**] Create new Task_ to indicate that this action triggers an asynchronous operation.
-- Introduce a new Action `[Todos] Create new Task succeeded` that is handled by the reducer.
-- In this sample we want to add a Task to the Store when the backend call succeeded.
+- The Action `[Todos] Create new Todo` is now handled by the _Effect_
+- You may want to rename this Action to _[Todos/**API**] Create new Todo_ to indicate that this action triggers an asynchronous operation.
+- Introduce a new Action `[Todos] Create new Todo succeeded` that is handled by the reducer.
+- In this sample we want to add a Todo to the Store when the backend call succeeded.
 
-# 8. Load Task from Database
+# 8. Load Todo from Database
 
-- Add an Effect that is triggered when the Taskboard is displayed
+- Add an Effect that is triggered when the Todoboard is displayed
 - Load the Todos from the Database using the Service `ApiTodosService`
 - Write the loaded Todos to the Store
 
@@ -329,7 +329,7 @@ Therefore we introduce _Effects_ handling asynchronous operations.
 - Two Actions are needed to achieve this goal
   - `[Todos/API] Load all Todos`
   - `[Todos/API] Load all Todos succeeded`
-- Use the LifeCycle Hook `ngOnInit` of `TaskboardComponent` to dispatch the action `[Todos/API] Load all Todos`
+- Use the LifeCycle Hook `ngOnInit` of `TodoboardComponent` to dispatch the action `[Todos/API] Load all Todos`
 
 # 9. Effects - 🔬 Test what you have done
 
@@ -348,7 +348,7 @@ The following example will demonstrate you how everything works.
 
 [rxjs-marble-testing]: https://github.com/ReactiveX/rxjs/blob/master/doc/marble-testing.md
 
-- Please add the following test creating a new task
+- Please add the following test creating a new todo
 
 - Study the code and clarify any questions
 
@@ -360,26 +360,26 @@ import { Actions } from '@ngrx/effects';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { Observable, of } from 'rxjs';
 import { ApiTodos } from '../../lib';
-import { Task } from '../../models';
+import { Todo } from '../../models';
 import {
-  CreateTask,
-  CreateTaskSucceeded,
-  TaskboardActionTypes
+  CreateTodo,
+  CreateTodoSucceeded,
+  TodoboardActionTypes
 } from '../actions/todos.actions';
-import { TaskboardEffects } from './todos.effects';
+import { TodoboardEffects } from './todos.effects';
 
 import { marbles } from 'rxjs-marbles/jest';
 
-describe('Taskboard Effects', () => {
-  describe(`${TaskboardActionTypes.Create}`, () => {
-    let effects: TaskboardEffects;
+describe('Todoboard Effects', () => {
+  describe(`${TodoboardActionTypes.Create}`, () => {
+    let effects: TodoboardEffects;
     let actions$: Observable<any>;
     let apiTodos: ApiTodos;
 
     beforeEach(() => {
       TestBed.configureTestingModule({
         providers: [
-          TaskboardEffects,
+          TodoboardEffects,
           provideMockActions(() => actions$),
           {
             provide: ApiTodos,
@@ -388,21 +388,21 @@ describe('Taskboard Effects', () => {
         ]
       });
 
-      effects = TestBed.get(TaskboardEffects);
+      effects = TestBed.get(TodoboardEffects);
       actions$ = TestBed.get(Actions);
       apiTodos = TestBed.get(ApiTodos);
     });
 
     describe('When action is raised', () => {
       it(
-        'should add a task',
+        'should add a todo',
         marbles(m => {
-          const task = { guid: '123' } as Task;
-          const action = new CreateTask(task);
-          const completion = new CreateTaskSucceeded(task);
+          const todo = { guid: '123' } as Todo;
+          const action = new CreateTodo(todo);
+          const completion = new CreateTodoSucceeded(todo);
 
           actions$ = m.hot('-a', { a: action });
-          apiTodos.create = jest.fn(() => m.cold('---t', { t: task }));
+          apiTodos.create = jest.fn(() => m.cold('---t', { t: todo }));
 
           const expected = m.cold('----c', { c: completion });
 
@@ -428,17 +428,17 @@ happened.
 - The action could be named
   - `[Todos/API] Error while loading all Todos`
 
-# 🌟 Favor & Disfavor a Task
+# 🌟 Favor & Disfavor a Todo
 
 Add further Effects that allow the user to favor or disfavor certain todos.
 
 ## Hint
 
 - Action Names
-  - `[Todos/API] Favor single Task`
-  - `[Todos/API] Favor single Task succeeded`
-  - `[Todos/API] Disfavor single Task`
-  - `[Todos/API] Disfavor single Task succeeded`
+  - `[Todos/API] Favor single Todo`
+  - `[Todos/API] Favor single Todo succeeded`
+  - `[Todos/API] Disfavor single Todo`
+  - `[Todos/API] Disfavor single Todo succeeded`
 
 # 10. Select todos more efficiently
 
@@ -453,7 +453,7 @@ import { createFeatureSelector, createSelector } from '@ngrx/store';
 // ...
 
 const visitTodos: State<> = createFeatureSelector('todos');
-const all = createSelector(visitTaskboard, slice =>
+const all = createSelector(visitTodoboard, slice =>
   Object.values(slice.entities)
 );
 ```
@@ -500,9 +500,9 @@ export const metaReducers: MetaReducer<State>[] = !environment.production
 > If somehow the state gets mutated an error will be thrown in the
 > `console`.
 
-# 11. Display Task Details
+# 11. Display Todo Details
 
-- Add a page that allows to edit one task
+- Add a page that allows to edit one todo
 - Add the `RouterState` to your Store
 - Copy the CustomSerializer from the [ngrx-docs][custom-router-state-serializer]
   and provide it as service inside your `app.module.ts`.
@@ -513,8 +513,8 @@ export const metaReducers: MetaReducer<State>[] = !environment.production
 - **1st** Enhance the State definition
 - **2nd** Create a selector providing route data (This replaces `Activated Route`)
 - **3rd** Add the `StoreRouterConnectingModule` to your `AppModule`
-- **4th** Create a selector to get the task by the current route parameter
-- **5th** Use the created selector in `TaskDetailComponent`
+- **4th** Create a selector to get the todo by the current route parameter
+- **5th** Use the created selector in `TodoDetailComponent`
 
 > ℹ️ You will find the needed **RouteStateSerializer** here: [API-Docs][custom-router-state-serializer].
 
@@ -607,9 +607,9 @@ import * as fromRoot from '../../reducers';
 
 /* ... */
 
-export const entities = createSelector(visitTaskboard, t => t.todos.entities);
+export const entities = createSelector(visitTodoboard, t => t.todos.entities);
 
-export const currentTask = createSelector(
+export const currentTodo = createSelector(
   fromRoot.activatedRoute,
   entities,
   (route, todos) => todos[route.params.guid]
@@ -618,22 +618,22 @@ export const currentTask = createSelector(
 
 ## 5th
 
-Finally you just need to use the selector for the current task inside your
+Finally you just need to use the selector for the current todo inside your
 details component.
 
 ```ts
-// todos/containers/taskobard-details=todos-details.component.ts
+// todos/containers/todoobard-details=todos-details.component.ts
 
 /* ... */
 
 @Component({
   /* ... */
 })
-export class TaskDetailsComponent {
-  task$: Observable<Task>;
+export class TodoDetailsComponent {
+  todo$: Observable<Todo>;
 
-  constructor(private _store: Store<fromTaskboard.State>) {
-    this.task$ = this._store.pipe(select(fromTaskboard.currentTask));
+  constructor(private _store: Store<fromTodoboard.State>) {
+    this.todo$ = this._store.pipe(select(fromTodoboard.currentTodo));
   }
   /* ... */
 }
@@ -641,7 +641,7 @@ export class TaskDetailsComponent {
 
 > **Very well done. 👏👏**
 >
-> Once again, this was a tough task.
+> Once again, this was a tough todo.
 > Please keep in mind that this was a one time setup.
 > Now you have access to the route state information
 > whenever and wherever you need them.
@@ -660,27 +660,27 @@ The library **@ngrx/entity** provides useful typing and mutation helpers.
 - Use the entity adapter to...
   - create the initial state for the reducer
   - create a single todos using `adapter.addOne`
-  - set the task entities using `adapter.addAll`
+  - set the todo entities using `adapter.addAll`
 
 ```ts
 // todos.reducer.ts
 import { EntityState, createEntityAdapter } from '@ngrx/entity';
 
-export interface Slice extends EntityState<Task> {}
+export interface Slice extends EntityState<Todo> {}
 
-export const adapter = createEntityAdapter<Task>({
+export const adapter = createEntityAdapter<Todo>({
   // tell the entity adapter what the primary key is
-  selectId: task => task.guid
+  selectId: todo => todo.guid
 });
 
 const initialState = adapter.getInitialState();
 
-export function reducer(slice = initialState, action: TaskboardActions): Slice {
+export function reducer(slice = initialState, action: TodoboardActions): Slice {
   switch (action.type) {
-    case TaskboardActionTypes.CreateSucceeded:
+    case TodoboardActionTypes.CreateSucceeded:
     /* change code to use adapter.addOne(action.payload, slice) */
 
-    case TaskboardActionTypes.LoadAllSucceeded:
+    case TodoboardActionTypes.LoadAllSucceeded:
     /* change code to use adapter.addAll(action.payload, slice) */
 
     default:
