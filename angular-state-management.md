@@ -20,7 +20,7 @@ Your instructor will tell you which meaning each file has.
 NgRx can have a decentralized setup.
 You can set up a `Feature` for each `@NgModule`.
 
-Since we deal with tasks in this project we need to add an own module.
+Since we deal with todos in this project we need to add an own module.
 Create a _NgModule_ named **TodosModule** and add a feature to it.
 
 ```bash
@@ -46,22 +46,22 @@ By creating a new feature you already enhance the application state.
 
 **🎉 Congratulations** you are all set to start with the real implementation of your todos.
 
-# 3. Model State for Tasks
+# 3. Model State for Todos
 
-The Store is the place where we need to manage our tasks.
+The Store is the place where we need to manage our todos.
 We need to specify this part of the store using an _Interface_.
 
-We call it `TasksSlice` because this is just a part of the whole store.
+We call it `TodosSlice` because this is just a part of the whole store.
 You will see that we will deal with a lot of _State_ interfaces.
-It is cool to have an own suffix for the concrete state of tasks 😉.
+It is cool to have an own suffix for the concrete state of todos 😉.
 
 ```ts
 /* todos.reducer.ts */
-export interface TasksSlice {
+export interface TodosSlice {
   entities: { [guid: string]: Task };
 }
 
-const initialValue: TasksSlice = {
+const initialValue: TodosSlice = {
   entities: {}
 };
 ```
@@ -79,7 +79,7 @@ export interface Task {
 }
 ```
 
-> **Think!** Why did we introduce a dictionary for tasks by specifying `[guid: string]: Task`?
+> **Think!** Why did we introduce a dictionary for todos by specifying `[guid: string]: Task`?
 
 # 4. Create a Task
 
@@ -98,7 +98,7 @@ To store a task inside the store we need to dispatch an action transporting the 
 
 - Create a Dumb Component (e.g. `todos/quick-add`)that provides a new Task instance.
   - `ng g c todos/quick-add --spec false`
-- Let a Smart Component consume that task and dispatch an action having the type `[Tasks] Create new Task`
+- Let a Smart Component consume that task and dispatch an action having the type `[Todos] Create new Task`
 
 ![Smart & Dumb Component Relation](./assets/smart-dumb-component-relation.png)
 
@@ -140,12 +140,12 @@ That's why we introduce an _Action Creator_.
 
 ```ts
 /* todos.actions.ts */
-export enum TasksActionTypes {
-  Create = '[Tasks] Create new Task'
+export enum TodosActionTypes {
+  Create = '[Todos] Create new Task'
 }
 
 export class CreateTask {
-  readonly type = TasksActions.Create;
+  readonly type = TodosActions.Create;
 
   constructor(public payload: Task) {}
 }
@@ -161,9 +161,9 @@ There is one final step to make a real change to your state.
 
 ```ts
 /* todos.reducer.ts */
-export function reducer(slice = initialValue, action: TasksActionUnion) {
+export function reducer(slice = initialValue, action: TodosActionUnion) {
   switch (action.type) {
-    case TasksActionTypes.Create:
+    case TodosActionTypes.Create:
       return {
         ...slice,
         entities: {
@@ -191,11 +191,11 @@ the state slice you have defined.
 
 import { ActionReducerMap } from '@ngrx/store';
 import * as fromRoot from '../../../reducers';
-import * as fromTasks from './todos.reducer';
+import * as fromTodos from './todos.reducer';
 
 /* You will consolidate all future state slices in this interface */
 export interface TaskboardState {
-  tasks: fromTasks.Slice;
+  todos: fromTodos.Slice;
 }
 
 /* This interface is needed since "todos" is the name of the feature we have generated before */
@@ -204,7 +204,7 @@ export interface State extends fromRoot.State {
 }
 
 export const reducers: ActionReducerMap<TaskboardState> = {
-  tasks: fromTasks.reducer
+  todos: fromTodos.reducer
 };
 ```
 
@@ -235,18 +235,18 @@ export class TaskboardModule {}
 > At the beginning it is hard but we get type safety in return minimizing runtime errors.
 > An this is what makes our customers happy. 👍
 
-# 5. Display created Tasks
+# 5. Display created Todos
 
 Sick of starring at the Redux Developer Tools?
 Than let's bind our entities to the view!
 
-- Use the `Store` to select all created tasks.
+- Use the `Store` to select all created todos.
 - Generate a Component representing a single task.
 
 ```ts
 import { Store, select } from '@ngrx/store';
 /* ... */
-this.tasks$ = this._store.pipe(select(state => /* select tasks */));
+this.todos$ = this._store.pipe(select(state => /* select todos */));
 ```
 
 # 6. Reducer - 🔬 Test what you have done
@@ -259,9 +259,9 @@ Time to take a deep breath and to relax while writing a test. 🏝
 - Execute the test with the commands `npm test` or `npm test -- --watch`
 
 ```ts
-// tasks.reducer.spec.ts
+// todos.reducer.spec.ts
 
-describe(`${TasksActionTypes.Create}`, () => {
+describe(`${TodosActionTypes.Create}`, () => {
   describe(`When the action is raised`, () => {
     it('should a new task to the state', () => {});
   });
@@ -287,13 +287,13 @@ Therefore we introduce _Effects_ handling asynchronous operations.
 - Reference the the Effect-Class using `EffectsModule.foreFeature()`
 
 ```ts
-// tasks.effects.ts
+// todos.effects.ts
 
 /* ... */
 @Effect loadAll = this.actions$.pipe(
   ofType(EffectsActionTypes.Create),
-  switchMap(action => this._yourTasksService.loadAll()),
-  map(tasks => new LoadAllSuccess(tasks))
+  switchMap(action => this._yourTodosService.loadAll()),
+  map(todos => new LoadAllSuccess(todos))
 )
 ```
 
@@ -301,35 +301,35 @@ Therefore we introduce _Effects_ handling asynchronous operations.
 
 - The Angular Service can be added like so
 
-  - `ng g service todos/lib/api-tasks`
+  - `ng g service todos/lib/api-todos`
 
   ```ts
-  // api-tasks.service.ts
+  // api-todos.service.ts
 
   /* ... */
 
   create(task: Task): Observable<Task> {
-    return this._http.post('http://localhost:3000/tasks')
+    return this._http.post('http://localhost:3000/todos')
   }
   ```
 
-- The Action `[Tasks] Create new Task` is now handled by the _Effect_
-- You may want to rename this Action to _[Tasks/**API**] Create new Task_ to indicate that this action triggers an asynchronous operation.
-- Introduce a new Action `[Tasks] Create new Task succeeded` that is handled by the reducer.
+- The Action `[Todos] Create new Task` is now handled by the _Effect_
+- You may want to rename this Action to _[Todos/**API**] Create new Task_ to indicate that this action triggers an asynchronous operation.
+- Introduce a new Action `[Todos] Create new Task succeeded` that is handled by the reducer.
 - In this sample we want to add a Task to the Store when the backend call succeeded.
 
 # 8. Load Task from Database
 
 - Add an Effect that is triggered when the Taskboard is displayed
-- Load the Tasks from the Database using the Service `ApiTasksService`
-- Write the loaded Tasks to the Store
+- Load the Todos from the Database using the Service `ApiTodosService`
+- Write the loaded Todos to the Store
 
 ## Hint
 
 - Two Actions are needed to achieve this goal
-  - `[Tasks/API] Load all Tasks`
-  - `[Tasks/API] Load all Tasks succeeded`
-- Use the LifeCycle Hook `ngOnInit` of `TaskboardComponent` to dispatch the action `[Tasks/API] Load all Tasks`
+  - `[Todos/API] Load all Todos`
+  - `[Todos/API] Load all Todos succeeded`
+- Use the LifeCycle Hook `ngOnInit` of `TaskboardComponent` to dispatch the action `[Todos/API] Load all Todos`
 
 # 9. Effects - 🔬 Test what you have done
 
@@ -352,14 +352,14 @@ The following example will demonstrate you how everything works.
 
 - Study the code and clarify any questions
 
-- **Add a test** for the effect that loads all tasks
+- **Add a test** for the effect that loads all todos
 
 ```ts
 import { TestBed } from '@angular/core/testing';
 import { Actions } from '@ngrx/effects';
 import { provideMockActions } from '@ngrx/effects/testing';
 import { Observable, of } from 'rxjs';
-import { ApiTasks } from '../../lib';
+import { ApiTodos } from '../../lib';
 import { Task } from '../../models';
 import {
   CreateTask,
@@ -374,7 +374,7 @@ describe('Taskboard Effects', () => {
   describe(`${TaskboardActionTypes.Create}`, () => {
     let effects: TaskboardEffects;
     let actions$: Observable<any>;
-    let apiTasks: ApiTasks;
+    let apiTodos: ApiTodos;
 
     beforeEach(() => {
       TestBed.configureTestingModule({
@@ -382,7 +382,7 @@ describe('Taskboard Effects', () => {
           TaskboardEffects,
           provideMockActions(() => actions$),
           {
-            provide: ApiTasks,
+            provide: ApiTodos,
             useFactory: () => ({ create: () => of() })
           }
         ]
@@ -390,7 +390,7 @@ describe('Taskboard Effects', () => {
 
       effects = TestBed.get(TaskboardEffects);
       actions$ = TestBed.get(Actions);
-      apiTasks = TestBed.get(ApiTasks);
+      apiTodos = TestBed.get(ApiTodos);
     });
 
     describe('When action is raised', () => {
@@ -402,7 +402,7 @@ describe('Taskboard Effects', () => {
           const completion = new CreateTaskSucceeded(task);
 
           actions$ = m.hot('-a', { a: action });
-          apiTasks.create = jest.fn(() => m.cold('---t', { t: task }));
+          apiTodos.create = jest.fn(() => m.cold('---t', { t: task }));
 
           const expected = m.cold('----c', { c: completion });
 
@@ -420,30 +420,30 @@ Network requests can fail.
 We need to inform the user that something unexpected
 happened.
 
-- Trigger an action if the the tasks could not be loaded successfully
+- Trigger an action if the the todos could not be loaded successfully
 - Store the error in the Store and show the error to the user.
 
 ## Hint
 
 - The action could be named
-  - `[Tasks/API] Error while loading all Tasks`
+  - `[Todos/API] Error while loading all Todos`
 
 # 🌟 Favor & Disfavor a Task
 
-Add further Effects that allow the user to favor or disfavor certain tasks.
+Add further Effects that allow the user to favor or disfavor certain todos.
 
 ## Hint
 
 - Action Names
-  - `[Tasks/API] Favor single Task`
-  - `[Tasks/API] Favor single Task succeeded`
-  - `[Tasks/API] Disfavor single Task`
-  - `[Tasks/API] Disfavor single Task succeeded`
+  - `[Todos/API] Favor single Task`
+  - `[Todos/API] Favor single Task succeeded`
+  - `[Todos/API] Disfavor single Task`
+  - `[Todos/API] Disfavor single Task succeeded`
 
-# 10. Select tasks more efficiently
+# 10. Select todos more efficiently
 
 - Instrument `createFeatureSelector` and `createSelector` to generate queries selecting data from your store.
-- Create a selector providing an Array of Tasks.
+- Create a selector providing an Array of Todos.
 - Use the selector inside your component
 
 ```ts
@@ -462,10 +462,10 @@ const all = createSelector(visitTaskboard, slice =>
 // In you component
 
 // Before
-this._store.pipe(select(state => state.tasks.entities));
+this._store.pipe(select(state => state.todos.entities));
 
 // After
-import { all } from './reducers/tasks.reducer';
+import { all } from './reducers/todos.reducer';
 this._store.pipe(select(all));
 ```
 
@@ -607,12 +607,12 @@ import * as fromRoot from '../../reducers';
 
 /* ... */
 
-export const entities = createSelector(visitTaskboard, t => t.tasks.entities);
+export const entities = createSelector(visitTaskboard, t => t.todos.entities);
 
 export const currentTask = createSelector(
   fromRoot.activatedRoute,
   entities,
-  (route, tasks) => tasks[route.params.guid]
+  (route, todos) => todos[route.params.guid]
 );
 ```
 
@@ -659,7 +659,7 @@ The library **@ngrx/entity** provides useful typing and mutation helpers.
 - Use the interface `EntityState<T>` to define your state slice.
 - Use the entity adapter to...
   - create the initial state for the reducer
-  - create a single tasks using `adapter.addOne`
+  - create a single todos using `adapter.addOne`
   - set the task entities using `adapter.addAll`
 
 ```ts
