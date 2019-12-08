@@ -113,13 +113,6 @@ addTodo(Todo) {
 
 ### Hint
 
-The package [ts-guid](https://www.npmjs.com/package/ts-guid) helps you to generate a guid to make your todo unique.
-
-```ts
-import { newGuid } from 'ts-guid';
-const guid = newGuid();
-```
-
 > You may ask: _"How should I know that an action was dispatched?"_
 > There is an extension for both [Firefox][redux-ff]
 > and [Chrome][redux-gc] that show you all
