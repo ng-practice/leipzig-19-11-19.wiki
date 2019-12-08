@@ -52,3 +52,17 @@ emitCreate() {
 
 
 ## FormBuilder
+
+- Simplify the form setup using the `FormBuilder`-service of Angular.
+
+### Hints
+
+```ts
+// todo-edit.component.ts
+
+constructor(private fb: FormBuilder) {}
+
+this.fb.group({ 
+  text: ['', /* ... */]
+});
+```
