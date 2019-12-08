@@ -47,6 +47,20 @@
   <a routerLink="about">About</a>
   ```
 
-- Use the Network-Tab of ChromeDevtools to see that `about.module` is only loaded when the link is clicked or the `about`-route is requested directly.
+- Use the Network-Tab of ChromeDevtools to see that `about.module` is only loaded when the link is clicked or the `about/`-route is requested directly.
 
 ## Guards
+
+- Write a guard that prompts the user to confirm the access for the `about/`-route
+
+### Hints
+
+```bash
+ng g g about/shared/sure
+```
+
+```ts
+canActivate(): boolean {
+  return confirm('Are you sure?');
+}
+```
