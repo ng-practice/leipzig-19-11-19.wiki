@@ -27,12 +27,17 @@
 
 | Test Cases |
 |-|
-| When the API provides todos, it renders the given amount of todos.  |
-| When the API raises an error, it displays an error message. |
+| When no text is given, it disables the "ADD"-button  |
+| When a text is given, it enables the "ADD"-button |
 
 ## HTTP
 
 - Write a test for `todos.component`
+
+| Test Cases |
+|-|
+| When the API provides todos, it renders the given amount of todos.  |
+| When the API raises an error, it displays an error message. |
 
 ## Navigation
 
