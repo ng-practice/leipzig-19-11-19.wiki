@@ -1,4 +1,4 @@
-1. Introduce NgRx
+# 1. Introduce NgRx
 
 You should have an understanding of Redux now.
 It is time to plug it into our Angular application.
