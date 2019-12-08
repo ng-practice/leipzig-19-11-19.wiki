@@ -36,4 +36,13 @@ emitCreate() {
 - Write the changes to the API
 - Ensure that the changed todo is displayed in the list
 
+### Hints
+
+- You can print the current state of the form by printing it using the `json`-Pipe
+
+  ```html
+  {{ form.getRawValue() | json }}
+  ```
+
+
 ## FormBuilder
