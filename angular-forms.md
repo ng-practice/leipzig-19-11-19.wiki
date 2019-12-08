@@ -28,7 +28,12 @@ emitCreate() {
 
 ## FormGroup
 
-
-
+- Create a form to edit a Todo
+- Implement the form in `todo-edit.component.ts`
+- Prefill the form with the values coming from the API
+  - text (input type="text")
+  - isDone (input type="checkbox")
+- Write the changes to the API
+- Ensure that the changed todo is displayed in the list
 
 ## FormBuilder
