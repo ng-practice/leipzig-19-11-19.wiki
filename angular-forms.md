@@ -44,6 +44,16 @@ emitCreate() {
 <small *ngIf="form.get('text').hasError('required')">The text is required.</small>
 ```
 
+```ts
+form = new FormGroup({
+   isDone: new FormControl(false),
+   text: new FormControl('', [
+     Validators.minLength(2),
+     Validators.maxLength(4)
+   ])
+ });
+```
+
 - You can print the current state of the form by printing it using the `json`-Pipe
 
   ```html
