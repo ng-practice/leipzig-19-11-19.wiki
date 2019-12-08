@@ -29,8 +29,3 @@
 |-|
 | When no text is given, the "Add"-button is disabled. |
 | When a text is given, the "Add"-button is enabled. |
-
-
-## Delete Book
-
-## Update Book
