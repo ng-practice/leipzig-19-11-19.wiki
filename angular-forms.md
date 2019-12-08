@@ -1,10 +1,11 @@
 ## FormControl
 
-- Import ReactiveFormsModue in TodosModule
-- Add a FormControl to `todo-quick-add.component.ts`
-- Bind the FormControl to the template
-- Make the text field required using the right validator
-- Disable The "Add"-Button when the input field is empty
+- Import ReactiveFormsModue in TodosModule.
+- Add a FormControl to `todo-quick-add.component.ts`.
+- Bind the FormControl to the template.
+- Make the text field required using the right validator.
+- Disable The "Add"-Button when the input field is empty.
+- Remove the template reference variable from the `<input>`-Element.
 
 ### Hints
 
@@ -26,5 +27,8 @@ emitCreate() {
 ```
 
 ## FormGroup
+
+
+
 
 ## FormBuilder
