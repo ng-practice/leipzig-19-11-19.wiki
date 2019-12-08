@@ -28,15 +28,21 @@ emitCreate() {
 
 ## FormGroup
 
-- Create a form to edit a Todo
-- Implement the form in `todo-edit.component.ts`
-- Prefill the form with the values coming from the API
+- Create a form to edit a Todo.
+- Implement the form in `todo-edit.component.ts`.
+- Prefill the form with the values coming from the API.
   - text (input type="text")
   - isDone (input type="checkbox")
-- Write the changes to the API
-- Ensure that the changed todo is displayed in the list
+- Write the changes to the API.
+- Display a validation message if a field is not set as expected.
+- Ensure that the changed todo is displayed in the list.
 
 ### Hints
+
+```html
+// Validation message
+<small *ngIf="form.get('text').hasError('required')">The text is required.</small>
+```
 
 - You can print the current state of the form by printing it using the `json`-Pipe
 
