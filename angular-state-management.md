@@ -66,16 +66,13 @@ const initialValue: TodosSlice = {
 };
 ```
 
-You can introduce the following type for a _Todo_.
+You can use the following type for a _Todo_.
 
 ```ts
 export interface Todo {
-  guid: string;
-  title: string;
   text: string;
-  isComplete: boolean;
-  isInProgress: boolean;
-  isFavorite: boolean;
+  isDone: boolean;
+  id: number;
 }
 ```
 
@@ -421,17 +418,17 @@ happened.
 - The action could be named
   - `[Todos/API] Error while loading all Todos`
 
-# 🌟 Favor & Disfavor a Todo
+#  Check- & Uncheck a Todo
 
 Add further Effects that allow the user to favor or disfavor certain todos.
 
 ## Hint
 
 - Action Names
-  - `[Todos/API] Favor single Todo`
-  - `[Todos/API] Favor single Todo succeeded`
-  - `[Todos/API] Disfavor single Todo`
-  - `[Todos/API] Disfavor single Todo succeeded`
+  - `[Todos/API] Check single Todo`
+  - `[Todos/API] Check single Todo succeeded`
+  - `[Todos/API] Uncheck single Todo`
+  - `[Todos/API] Uncheck single Todo succeeded`
 
 # 10. Select todos more efficiently
 
