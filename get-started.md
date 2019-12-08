@@ -1,3 +1,11 @@
+## Repository Update
+
+```bash
+git clone https://github.com/ng-practice/leipzig-19-11-19.git
+cd leipzig-19-11-19
+npm i
+```
+
 ## Start Angular Client
 
 - Open the directory where the Angular Client lives
