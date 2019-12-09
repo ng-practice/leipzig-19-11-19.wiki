@@ -11,15 +11,15 @@
 
 ```html
 <!-- todo-quick-add.component.html -->
-<input [formControl]="title"  />
+<input [formControl]="text"  />
 
-<button [disabled]="title.invalid"></button>
+<button [disabled]="text.invalid"></button>
 ```
 
 ```ts
 // todo-quick-add.component.ts
 import { FormControl, Validators } from '@angular/forms';
-title = new FormControl('Some Value', Validators....);
+text = new FormControl('Some Value', Validators....);
 
 emitCreate() {
   // only emit event if title-control is valid
