@@ -18,7 +18,7 @@
 | Test Cases |
 |-|
 |When an unsorted list is given, it yields a sorted list by alphabet. |
-|When noting is given, it yields an empty list.|
+|When nothing is given, it yields an empty list.|
 |When a number is given, it yields an empty list.|
 
 ## Form
