@@ -29,6 +29,7 @@
   export class AboutRoutingModule {}
   ```
 
+- Don't forget to add `AboutRoutingModule` to `AboutModule`'s imports-List
 - Configure the about page to be loaded when the respective link is activated
 
   ```diff
