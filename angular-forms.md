@@ -19,7 +19,7 @@
 ```ts
 // todo-quick-add.component.ts
 import { FormControl, Validators } from '@angular/forms';
-text = new FormControl('Some Value', Validators....);
+text = new FormControl('Some Value', /* use Validator */);
 
 emitCreate() {
   // only emit event if title-control is valid
