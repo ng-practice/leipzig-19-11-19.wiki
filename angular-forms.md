@@ -1,6 +1,6 @@
 ## FormControl
 
-- Import ReactiveFormsModue in TodosModule.
+- Import ReactiveFormsModule from `@angular/forms` in TodosModule.
 - Add a FormControl to `todo-quick-add.component.ts`.
 - Bind the FormControl to the template.
 - Make the text field required using the right validator.
