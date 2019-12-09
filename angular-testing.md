@@ -32,12 +32,12 @@
 
 ## HTTP
 
-- Write a test for `todos.component`
+- Write a test for `todos.service.ts`
 
 | Test Cases |
 |-|
 | When the API provides todos, it renders the given amount of todos.  |
-| When the API raises an error, it displays an error message. |
+| When the API raises an error, it yields an error message. |
 
 ### Hints
 
