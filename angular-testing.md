@@ -44,9 +44,16 @@
 ```ts
 // Mock an error reponse
 httpMock.expectOne('/test').flush(
-  {'data': 'hello world'},
-  {status: 500, statusText: 'Server error'}
+  { 'data': 'hello world' },
+  { status: 500, statusText: 'Server error' } 
 );
+
+// Check for error in test
+service.query().subscribe({ error: res => {
+  expect(res.error.data).toEqual('hello world');
+  done();
+}})
+
 ```
 
 ## Navigation
