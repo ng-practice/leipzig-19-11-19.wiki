@@ -61,7 +61,13 @@ ng g g about/shared/sure
 ```
 
 ```ts
+// sure.guard.ts
 canActivate(): boolean {
   return confirm('Are you sure?');
 }
+```
+
+```ts
+// about-routing.module.ts
+{ path: '', component: AboutComponent, canActivate: [SureGuard] }
 ```
