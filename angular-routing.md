@@ -37,7 +37,7 @@
 
   const routes: Routes = [
     { path: '', pathMatch: 'full', redirectTo: 'todos/all' },
-  + { path: 'about', loadChildren: import('./about/about.module').then(m => m.AboutModule) }
+  + { path: 'about', loadChildren: () => import('./about/about.module').then(m => m.AboutModule) }
   ];
   ```
 
