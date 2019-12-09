@@ -39,6 +39,16 @@
 | When the API provides todos, it renders the given amount of todos.  |
 | When the API raises an error, it displays an error message. |
 
+### Hints
+
+```ts
+// Mock an error reponse
+httpMock.expectOne('/test').flush(
+  {'data': 'hello world'},
+  {status: 500, statusText: 'Server error'}
+);
+```
+
 ## Navigation
 
 - Write a test for `todos.component`
