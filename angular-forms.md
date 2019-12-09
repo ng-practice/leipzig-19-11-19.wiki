@@ -23,6 +23,7 @@ text = new FormControl('Some Value', Validators....);
 
 emitCreate() {
   // only emit event if title-control is valid
+  this.create.emit(this.text.value)
 }
 ```
 
