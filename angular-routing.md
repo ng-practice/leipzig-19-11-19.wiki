@@ -45,7 +45,7 @@
 
   ```html
   // app.component.html
-  <a routerLink="about">About</a>
+  <a routerLink="/about">About</a>
   ```
 
 - Use the Network-Tab of ChromeDevtools to see that `about.module` is only loaded when the link is clicked or the `about/`-route is requested directly.
