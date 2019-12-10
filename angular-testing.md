@@ -30,6 +30,16 @@
 | When no text is given, it disables the "ADD"-button  |
 | When a text is given, it enables the "ADD"-button |
 
+### Hints
+
+```ts
+// todo-quick-add.component.spec.ts
+
+// How to insert a value in a text input field
+textInput.value = 'some text value';
+textInput.dispatchEvent(new Event('input'));
+```
+
 ## HTTP
 
 - Write a test for `todos.service.ts`
