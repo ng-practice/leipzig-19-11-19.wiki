@@ -38,6 +38,7 @@
 // How to insert a value in a text input field
 textInput.value = 'some text value';
 textInput.dispatchEvent(new Event('input'));
+fixture.detectChanges();
 ```
 
 ## HTTP
